@@ -46,7 +46,7 @@ final class ReadingTimeFormatterTest extends KernelTestBase {
     FieldStorageConfig::create([
       'field_name' => 'body',
       'entity_type' => 'node',
-      'type' => 'text_with_summary',
+      'type' => 'text_long',
     ])->save();
     FieldConfig::create([
       'field_name' => 'body',
@@ -71,7 +71,6 @@ final class ReadingTimeFormatterTest extends KernelTestBase {
       'title' => 'Reading example',
       'body' => [
         'value' => '<p>' . str_repeat('word ', 201) . '</p>',
-        'summary' => 'A short summary.',
         'format' => 'plain_text',
       ],
     ]);

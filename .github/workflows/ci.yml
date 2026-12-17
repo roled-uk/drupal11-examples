@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out module
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           path: module
 
@@ -36,7 +36,7 @@ jobs:
         run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
 
       - name: Cache Composer downloads
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
           key: ${{ runner.os }}-composer-php83-${{ hashFiles('module/composer.json') }}
@@ -68,7 +68,8 @@ jobs:
       - name: Start test server
         working-directory: drupal
         run: |
-          php -S 127.0.0.1:8080 -t web web/.ht.router.php > /tmp/drupal-server.log 2>&1 &
+          cd web
+          php -S 127.0.0.1:8080 .ht.router.php > /tmp/drupal-server.log 2>&1 &
           for attempt in $(seq 1 30); do
             if curl --silent --fail --output /dev/null http://127.0.0.1:8080; then
               exit 0
