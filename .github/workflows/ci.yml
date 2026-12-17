@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out module
+        uses: actions/checkout@v6
+        with:
+          path: module
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: gd, pdo_sqlite, sqlite3
+          coverage: none
+          tools: composer:v2
+
+      - name: Locate Composer download cache
+        id: composer-cache
+        working-directory: module
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer downloads
+        uses: actions/cache@v5
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-php83-${{ hashFiles('module/composer.json') }}
+          restore-keys: |
+            ${{ runner.os }}-composer-php83-
+
+      - name: Create Drupal project
+        run: composer create-project drupal/recommended-project:^11 drupal --no-interaction
+
+      - name: Install development dependencies
+        working-directory: drupal
+        run: |
+          composer config allow-plugins.phpstan/extension-installer true
+          composer config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer config allow-plugins.tbachert/spi true
+          composer config allow-plugins.php-http/discovery true
+          composer require --dev drupal/core-dev:^11 --no-interaction -W
+
+      - name: Install module and prepare test directories
+        run: |
+          mkdir -p drupal/web/modules/custom
+          ln -s "$GITHUB_WORKSPACE/module" drupal/web/modules/custom/drupal11_examples
+          mkdir -p drupal/web/sites/simpletest/browser_output
+
+      - name: Check coding standards
+        working-directory: drupal
+        run: vendor/bin/phpcs --standard=Drupal,DrupalPractice --extensions=php,module,inc,install,info,yml web/modules/custom/drupal11_examples
+
+      - name: Start test server
+        working-directory: drupal
+        run: |
+          php -S 127.0.0.1:8080 -t web web/.ht.router.php > /tmp/drupal-server.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail --output /dev/null http://127.0.0.1:8080; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/drupal-server.log
+          exit 1
+
+      - name: Run Unit, Kernel and Functional tests
+        working-directory: drupal
+        env:
+          SIMPLETEST_DB: sqlite://localhost//tmp/drupal-test.sqlite
+          SIMPLETEST_BASE_URL: http://127.0.0.1:8080
+          BROWSERTEST_OUTPUT_DIRECTORY: /tmp
+          SYMFONY_DEPRECATIONS_HELPER: disabled
+        run: vendor/bin/phpunit -c web/core/phpunit.xml.dist web/modules/custom/drupal11_examples

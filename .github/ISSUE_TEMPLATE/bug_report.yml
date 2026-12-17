@@ -1,0 +1,40 @@
+name: Bug report
+description: Report a problem with an example or its tests.
+title: 'Bug: '
+body:
+  - type: markdown
+    attributes:
+      value: 'For vulnerabilities, use the private security reporting link instead. Omit credentials and personal data.'
+  - type: dropdown
+    id: example
+    attributes:
+      label: Affected example
+      options:
+        - Object-oriented hooks
+        - Reading time formatter
+        - Configuration form and controller
+        - Member greeting block
+        - Setup, tests or documentation
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Include the module release or commit, Drupal version and PHP version.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include enabled submodules and the smallest example that shows the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behaviour
+      description: Include relevant error messages or failing test output.
+    validations:
+      required: true

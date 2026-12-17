@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest a focused Drupal 11 teaching example or improvement.
+title: 'Feature: '
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Learning need
+      description: Which Drupal pattern is missing or unclear? Mention an existing submodule if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed example or improvement
+      description: Describe the behaviour and how it could stay small and focused.
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Demonstration and tests
+      description: How would a developer try it, and what should its tests prove?

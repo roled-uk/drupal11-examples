@@ -1,5 +1,7 @@
 # Drupal 11 examples
 
+[![CI](https://github.com/roled-uk/drupal11-examples/actions/workflows/ci.yml/badge.svg)](https://github.com/roled-uk/drupal11-examples/actions/workflows/ci.yml) [![Licence: GPL-2.0-or-later](https://img.shields.io/badge/Licence-GPL--2.0--or--later-blue.svg)](LICENSE)
+
 Small, focused modules for developers learning current Drupal practice. Each
 example includes teaching comments and tests. The parent module groups the
 examples and contains no application code.
@@ -65,3 +67,13 @@ vendor/bin/phpcs --standard=Drupal,DrupalPractice \
   --extensions=php,module,inc,install,info,txt,md,yml \
   web/modules/custom/drupal11_examples
 ```
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, test commands and pull request
+guidance.
+
+## Security
+
+Report vulnerabilities privately using the instructions in
+[SECURITY.md](SECURITY.md).
