@@ -1,0 +1,3 @@
+services:
+  Drupal\drupal11_examples_hooks\TitleCleaner:
+    class: Drupal\drupal11_examples_hooks\TitleCleaner

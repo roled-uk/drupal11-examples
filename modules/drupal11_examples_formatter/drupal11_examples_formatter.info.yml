@@ -1,0 +1,8 @@
+name: 'Drupal 11 examples: Reading time formatter'
+type: module
+description: 'Demonstrates an attribute formatter with an injected service.'
+package: Examples
+core_version_requirement: ^11.1
+dependencies:
+  - drupal11_examples:drupal11_examples
+  - drupal:text

@@ -1,0 +1,8 @@
+parameters:
+  drupal11_examples_formatter.words_per_minute: 200
+
+services:
+  drupal11_examples_formatter.reading_time:
+    class: Drupal\drupal11_examples_formatter\ReadingTime
+    arguments:
+      - '%drupal11_examples_formatter.words_per_minute%'

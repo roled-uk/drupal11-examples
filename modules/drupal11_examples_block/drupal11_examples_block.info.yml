@@ -1,0 +1,9 @@
+name: 'Drupal 11 examples: Member greeting block'
+type: module
+description: 'Demonstrates a block with dependency injection and user caching.'
+package: Examples
+core_version_requirement: ^11.1
+dependencies:
+  - drupal11_examples:drupal11_examples
+  - drupal:block
+  - drupal:user

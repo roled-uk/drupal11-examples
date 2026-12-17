@@ -1,0 +1,5 @@
+drupal11_examples_settings.form:
+  title: 'Drupal 11 examples'
+  description: 'Set the public example message.'
+  route_name: drupal11_examples_settings.form
+  parent: system.admin_config_development

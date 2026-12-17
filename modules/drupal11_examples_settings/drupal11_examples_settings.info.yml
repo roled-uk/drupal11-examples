@@ -1,0 +1,8 @@
+name: 'Drupal 11 examples: Settings'
+type: module
+description: 'Demonstrates configuration targets and cacheable controller output.'
+package: Examples
+core_version_requirement: ^11.1
+configure: drupal11_examples_settings.form
+dependencies:
+  - drupal11_examples:drupal11_examples

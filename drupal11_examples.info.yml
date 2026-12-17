@@ -1,0 +1,5 @@
+name: Drupal 11 examples
+type: module
+description: 'Focused examples of modern Drupal development patterns.'
+package: Examples
+core_version_requirement: ^11.1

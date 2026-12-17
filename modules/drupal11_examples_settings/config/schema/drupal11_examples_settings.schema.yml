@@ -1,0 +1,7 @@
+drupal11_examples_settings.settings:
+  type: config_object
+  label: 'Drupal 11 examples settings'
+  mapping:
+    message:
+      type: text
+      label: 'Public message'

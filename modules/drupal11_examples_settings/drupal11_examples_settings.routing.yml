@@ -1,0 +1,18 @@
+drupal11_examples_settings.form:
+  path: '/admin/config/development/drupal11-examples'
+  defaults:
+    _form: '\Drupal\drupal11_examples_settings\Form\ExampleSettingsForm'
+    _title: 'Drupal 11 examples'
+  requirements:
+    _permission: 'administer drupal11 examples'
+  options:
+    _admin_route: TRUE
+
+drupal11_examples_settings.message:
+  path: '/drupal11-examples/message'
+  defaults:
+    _controller: '\Drupal\drupal11_examples_settings\Controller\MessageController::message'
+    _title: 'Example message'
+  requirements:
+    # The example message is intentionally public, including to anonymous users.
+    _access: 'TRUE'

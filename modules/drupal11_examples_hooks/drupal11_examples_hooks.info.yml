@@ -1,0 +1,8 @@
+name: 'Drupal 11 examples: Hooks'
+type: module
+description: 'Demonstrates autowired, attribute-based hook implementations.'
+package: Examples
+core_version_requirement: ^11.1
+dependencies:
+  - drupal11_examples:drupal11_examples
+  - drupal:node

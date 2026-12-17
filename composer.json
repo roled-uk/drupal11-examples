@@ -1,0 +1,10 @@
+{
+    "name": "drupal11-examples/drupal11_examples",
+    "description": "Focused examples of modern Drupal 11 development patterns.",
+    "type": "drupal-module",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.3",
+        "drupal/core": "^11.1"
+    }
+}
